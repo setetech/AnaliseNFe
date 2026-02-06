@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análise de Estoque - XML NF-e</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div>
+        <h1>Análise de Estoque - XML NF-e</h1>
+        <p>Importe XMLs da NF-e e visualize totalizados e extratos por produto.</p>
+      </div>
+      <div class="header-badge">Sete Tech</div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <section class="card">
+      <div class="file-actions">
+        <label class="file-label" for="xmlFiles">
+          Selecionar arquivos XML
+        </label>
+        <input id="xmlFiles" type="file" accept=".xml" multiple />
+        <button id="clearData" class="secondary" type="button">Limpar dados</button>
+      </div>
+      <div class="summary">
+        <div>
+          <span class="label">Arquivos carregados</span>
+          <strong id="fileCount">0</strong>
+        </div>
+        <div>
+          <span class="label">Produtos únicos</span>
+          <strong id="productCount">0</strong>
+        </div>
+        <div>
+          <span class="label">Saldo total (qtde)</span>
+          <strong id="totalBalance">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabs">
+      <button class="tab active" data-tab="totalizados">Totalizados</button>
+      <button class="tab" data-tab="cfop">Total por CFOP</button>
+      <button class="tab" data-tab="cancelados">Cancelados</button>
+      <button class="tab" data-tab="extrato">Extrato por produto</button>
+      <button class="tab" data-tab="arquivos">Arquivos importados</button>
+      <button class="tab" data-tab="ajuda">Ajuda</button>
+    </section>
+
+    <section class="tab-content active" id="tab-totalizados">
+      <div class="card">
+        <h2>Totalizados por produto</h2>
+        <div class="table-actions">
+          <input id="searchInput" type="search" placeholder="Pesquisar por código ou descrição" />
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Descrição</th>
+                <th>NCM</th>
+                <th>Unidade</th>
+                <th class="right">Entradas</th>
+                <th class="right">Saídas</th>
+                <th class="right">Saldo</th>
+              </tr>
+            </thead>
+            <tbody id="totalsTable">
+              <tr>
+                <td colspan="7" class="empty">Nenhum dado carregado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-content" id="tab-extrato">
+      <div class="card">
+        <h2>Extrato por produto</h2>
+        <div class="extract-controls">
+          <button id="openProductSearch" class="secondary" type="button">
+            Buscar produto
+          </button>
+          <span id="selectedProductLabel" class="selected-product">Nenhum produto selecionado</span>
+          <div class="extract-inputs">
+            <label class="initial-balance">
+              Saldo inicial
+              <input id="initialBalance" type="number" step="any" value="0" />
+            </label>
+            <label class="supplier-entries">
+              Entradas fornecedores
+              <input id="supplierEntries" type="number" step="any" value="0" />
+            </label>
+          </div>
+          <div class="extract-summary">
+            <div>
+              <span class="label">Entradas</span>
+              <strong id="extractEntries">0</strong>
+            </div>
+            <div>
+              <span class="label">Saídas</span>
+              <strong id="extractExits">0</strong>
+            </div>
+            <div>
+              <span class="label">Saldo</span>
+              <strong id="extractBalance">0</strong>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Arquivo</th>
+                <th>Data</th>
+                <th>CFOP</th>
+                <th class="right">Entradas</th>
+                <th class="right">Saídas</th>
+                <th class="right">Saldo</th>
+              </tr>
+            </thead>
+            <tbody id="extractTable">
+              <tr>
+                <td colspan="6" class="empty">Selecione um produto para ver o extrato.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-content" id="tab-cfop">
+      <div class="card">
+        <h2>Totalizados por CFOP</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>CFOP</th>
+                <th class="right">Ocorrências</th>
+                <th class="right">Entradas</th>
+                <th class="right">Saídas</th>
+                <th class="right">Saldo</th>
+              </tr>
+            </thead>
+            <tbody id="cfopTable">
+              <tr>
+                <td colspan="5" class="empty">Nenhum dado carregado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-content" id="tab-cancelados">
+      <div class="card">
+        <h2>Totalizados (arquivos cancelados)</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Descrição</th>
+                <th>NCM</th>
+                <th>Unidade</th>
+                <th class="right">Entradas</th>
+                <th class="right">Saídas</th>
+                <th class="right">Saldo</th>
+              </tr>
+            </thead>
+            <tbody id="canceledTable">
+              <tr>
+                <td colspan="7" class="empty">Nenhum dado carregado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-content" id="tab-arquivos">
+      <div class="card">
+        <h2>Arquivos importados</h2>
+        <ul id="fileList" class="file-list">
+          <li class="empty">Nenhum arquivo carregado.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tab-content" id="tab-ajuda">
+      <div class="card help-card">
+        <h2>Como funciona</h2>
+        <ol>
+          <li>Selecione os XMLs da NF-e para importar.</li>
+          <li>Confira os totalizados por produto e por CFOP.</li>
+          <li>No extrato, informe o saldo inicial e entradas de fornecedores.</li>
+          <li>XMLs com nome iniciando em “CANCELADO” não entram no saldo.</li>
+        </ol>
+        <div class="company-card">
+          <h3>Sete Tech</h3>
+          <p><strong>Contato</strong></p>
+          <ul>
+            <li>contato@seteinfo.com.br</li>
+            <li>55 62 3091-7116</li>
+            <li>55 64 99313-6139 (whatsapp)</li>
+          </ul>
+          <p>Sete Info | Tecnologia</p>
+          <p>CNPJ: 14.385.996/0001-05</p>
+          <p>Goiânia - GO / Rio Verde - GO</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p class="footer-note">Regras: CFOP iniciando com 1, 2 ou 3 soma entrada. CFOP iniciando com 5, 6 ou 7 subtrai saída.</p>
+  </footer>
+
+  <div id="productSearchModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Buscar produto</h3>
+        <button id="closeProductSearch" class="icon-button" type="button">✕</button>
+      </div>
+      <input id="productSearchInput" type="search" placeholder="Buscar por código ou descrição" />
+      <ul id="productSearchResults" class="search-results">
+        <li class="empty">Nenhum dado carregado.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
